@@ -16,7 +16,8 @@ app.get('/health', async (req, res) => {
     res.status(500).json({ message: 'Database tidak terhubung' });
   }
 });
-
+app.get('/openapi.json', (req, res) => res.json(require('./docs/openapi')));
+app.get('/api-docs', (req, res) => res.send(require('./docs/ui')));
 app.use('/auth', require('./routes/auth.routes'));
 
 app.use((req, res) => res.status(404).json({ message: 'Endpoint tidak ditemukan' }));
