@@ -7,6 +7,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.json({
+    message: 'Gas Cuci Motor API berjalan. Buka /api-docs untuk dokumentasi Swagger.'
+  });
+});
+
 app.get('/health', async (req, res) => {
   try {
     await db.authenticate();
