@@ -14,7 +14,7 @@ module.exports = crud({
   guard: { read: admin, create: admin, update: admin, remove: admin },
   prepare: (body, req, row) => {
     const data = pick(body, ['nama', 'no_hp', 'is_aktif'], ['nama'], row);
-    if (data.no_hp && !isPhone(data.no_hp)) throw fail(400, 'No HP hanya boleh berisi angka');
+    if (data.no_hp && !/^08\d{8,11}$/.test(data.no_hp)) throw fail(400, 'No HP harus diawali 08, 10-13 digit');
     return data;
   },
 });
