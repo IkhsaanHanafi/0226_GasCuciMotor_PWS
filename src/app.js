@@ -18,7 +18,13 @@ app.get('/health', async (req, res) => {
 });
 app.get('/openapi.json', (req, res) => res.json(require('./docs/openapi')));
 app.get('/api-docs', (req, res) => res.send(require('./docs/ui')));
+
 app.use('/auth', require('./routes/auth.routes'));
+app.use('/layanan', require('./routes/layanan.routes'));
+app.use('/karyawan', require('./routes/karyawan.routes'));
+app.use('/customers', require('./routes/customer.routes'));
+app.use('/motor', require('./routes/motor.routes'));
+app.use('/pesanan', require('./routes/pesanan.routes'));
 
 app.use((req, res) => res.status(404).json({ message: 'Endpoint tidak ditemukan' }));
 app.use(errorHandler);
